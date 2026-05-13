@@ -1,0 +1,49 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block content%}
+<!--------------- blog-tittle-section---------------->
+<section class="blog about-blog">
+        <div class="container">
+            <div class="blog-bradcrum">
+                <span><a href="index.html">Home</a></span>
+                <span class="devider">/</span>
+                <span><a href="#">Brands</a></span>
+            </div>
+            <div class="blog-heading about-heading">
+                <h1 class="heading">Brands</h1>
+            </div>
+        </div>
+    </section>
+    <!--------------- blog-tittle-section-end---------------->
+
+
+    <!--------------- brand-section--------------->
+    <section class="product brand my-5" data-aos="fade-up">
+        <div class="container my-5 p-5">
+            <div class="section-title">
+                <h5>Brand of Prodcuts</h5>
+            </div>
+
+            {%if brands == "" %}
+                <p style="font-size:20px;">No Brands Added Yet.</p>
+            {%else%}
+
+                <div class="brand-section">
+                    {%for brand in brands %}
+                    <div class="product-wrapper">
+                        <div class="wrapper-img">
+                            <a href="/productsbybrand/{{brand.name}}">
+                                <img src=/media/{{brand.logo}} width="100px" alt="img">
+                            </a>
+                        </div>
+                    </div>
+                    {%endfor%}
+
+                </div>
+            {%endif%}
+        </div>
+    </section>
+    <!--------------- brand-section-end--------------->
+
+{%endblock%}

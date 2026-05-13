@@ -1,0 +1,151 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block content%}
+<section class="blog about-blog">
+    <div class="container">
+        <div class="blog-bradcrum">
+            <span><a href="#">Home</a></span>
+            <span class="devider">/</span>
+            <span>Add Product</span>
+        </div>
+        <div class="blog-heading about-heading">
+            <h1 class="heading">Add Product</h1>
+        </div>
+    </div>
+</section>
+
+<section class="contact product footer-padding">
+    <div class="container">
+        <div class="contact-section">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="question-section login-section ">
+
+                        <form class="review-form" method="post" action="/addproduct" enctype="multipart/form-data">
+                            {%csrf_token%}
+
+                            <h5 class="comment-title">Add Product</h5>
+
+                            <div class="account-inner-form">
+
+                                <!-- Product Name -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Product Name*</label>
+                                    <input type="text" class="form-control" name="name" placeholder="Product Name">
+                                </div>
+
+                                <!-- Category -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Category</label>
+                                    <select class="form-control" name="category">
+                                        <option>Select Category</option>
+
+                                        {%for category in categories%}
+                                        <option value="{{category.id}}">{{category.name}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+
+                                <!-- Brand -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Brand</label>
+                                    <select class="form-control" name="brand">
+                                        <option>Select Brand</option>
+
+                                        {%for brand in brands%}
+                                        <option value="{{brand.id}}">{{brand.name}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+
+                                <!-- Price -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Price*</label>
+                                    <input type="number" name="price" class="form-control" placeholder="Price">
+                                </div>
+
+                                <!-- Stock -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Stock*</label>
+                                    <input type="number" name="stock" class="form-control" placeholder="Stock">
+                                </div>
+
+                                <!-- Sizes -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Sizes*</label>
+                                    <select class="form-control" name="sizes" multiple>
+                                        {%for size in sizes%}
+                                        <option value="{{size.sizes}}">{{size}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+
+                                <!-- Colors -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Colors*</label>
+                                    <select class="form-control" name="colors" multiple>
+                                       {%for color in colors%}
+                                        <option value="{{color.id}}">{{color}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+
+                                <!-- Tags -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Tags*</label>
+                                    <select class="form-control" name="tags" multiple>
+                                        {%for tag in tags%}
+                                        <option value="{{tag.id}}">{{tag}}</option>
+                                        {%endfor%}
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <!-- Description -->
+                            <div class="review-textarea">
+                                <label>Description*</label>
+                                <textarea class="form-control" placeholder="Write description..." name="description" rows="3"></textarea>
+                            </div>
+
+                            <!-- Image -->
+                            <div class="review-form-name mt-3">
+                                <label class="form-label">Product Image*</label>
+                                <input type="file" class="form-control" name="image">
+                            </div>
+
+                            <!-- Featured & Trending -->
+                            <div class="account-inner-form mt-3">
+
+                                <div class="review-form-name">
+                                    <label class="form-label">Featured</label>
+                                    <select class="form-control" name="featured">
+                                        <option>No</option>
+                                        <option>Yes</option>
+                                    </select>
+                                </div>
+
+                                <div class="review-form-name">
+                                    <label class="form-label">Trending</label>
+                                    <select class="form-control" name="trending">
+                                        <option>No</option>
+                                        <option>Yes</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="login-btn">
+                                <input type="submit" class="shop-btn" value="Add Product">
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{%endblock%}

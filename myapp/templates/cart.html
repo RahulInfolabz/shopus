@@ -1,0 +1,186 @@
+{%extends 'base.html'%}
+{%load static%}
+{%block content%}
+
+    <!--------------- blog-tittle-section---------------->
+    <section class="blog about-blog">
+        <div class="container">
+            <div class="blog-bradcrum">
+                <span><a href="index.html">Home</a></span>
+                <span class="devider">/</span>
+                <span><a href="#">Cart</a></span>
+            </div>
+            <div class="blog-heading about-heading">
+                <h1 class="heading">Cart</h1>
+            </div>
+        </div>
+    </section>
+    <!--------------- blog-tittle-section-end---------------->
+
+    <!--------------- cart-section---------------->
+    <section class="product-cart product footer-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="cart-section">
+                        {%if cartitems%}
+                        <table>
+                            <tbody>
+                                <tr class="table-row table-top-row">
+                                    <td class="table-wrapper wrapper-product">
+                                        <h5 class="table-heading">PRODUCT</h5>
+                                    </td>
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="table-heading">PRICE</h5>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="table-heading">QUANTITY</h5>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper wrapper-total">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="table-heading">TOTAL</h5>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="table-heading">ACTION</h5>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                {%for item in cartitems%}
+                                <tr class="table-row ticket-row">
+                                    <td class="table-wrapper wrapper-product">
+                                        <div class="wrapper">
+                                            <div class="wrapper-img">
+                                                <img src=/media/{{item.product.image}}
+                                                    alt="img">
+                                            </div>
+                                            <div class="wrapper-content">
+                                                <h5 class="heading">{{item.product.name}}</h5>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="heading">Rs. {{item.product.price}}</h5>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <div class="quantity">
+                                                <a href="/decrement/{{item.id}}">
+                                                    <span class="minus">
+                                                        -
+                                                   </span>
+                                                </a>
+                                                <span class="number">{{item.qty}}</span>
+                                                <a href="/increment/{{item.id}}">
+                                                    <span class="plus">
+                                                        +
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="table-wrapper wrapper-total">
+                                        <div class="table-wrapper-center">
+                                            <h5 class="heading">Rs. {{item.total}}</h5>
+                                        </div>
+                                    </td>
+
+                                    <td class="table-wrapper">
+                                        <div class="table-wrapper-center">
+                                            <a href="/removecartitem/{{item.id}}">
+                                                <span>
+                                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M9.7 0.3C9.3 -0.1 8.7 -0.1 8.3 0.3L5 3.6L1.7 0.3C1.3 -0.1 0.7 -0.1 0.3 0.3C-0.1 0.7 -0.1 1.3 0.3 1.7L3.6 5L0.3 8.3C-0.1 8.7 -0.1 9.3 0.3 9.7C0.7 10.1 1.3 10.1 1.7 9.7L5 6.4L8.3 9.7C8.7 10.1 9.3 10.1 9.7 9.7C10.1 9.3 10.1 8.7 9.7 8.3L6.4 5L9.7 1.7C10.1 1.3 10.1 0.7 9.7 0.3Z"
+                                                        fill="#AAAAAA"></path>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {%endfor%}
+                                <tr>
+                                    <td>
+                                        <h5>Total : </h5>
+                                    </td>
+                                    <td colspan="4" class="text-end">
+                                        <h5>{{finaltotal}}</h5>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        {%else%}
+                            <h5>Cart Is Empty</h5>
+                        {%endif%}
+                    </div>
+                </div>
+                {%if cartitems%}
+                <div class="col-md-4">
+                    <div class="question-section login-section">
+                        <form class="review-form" method="post" action="/placeorder">
+                            {% csrf_token %}
+
+                            <h5 class="comment-title">Place Your Order</h5>
+
+                            <div class="account-inner-form">
+
+                                <!-- Total Amount -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Total Amount*</label>
+                                    <input type="number" step="0.01" name="total" class="form-control"  value="{{finaltotal}}" placeholder="Enter total amount" required>
+                                </div>
+
+                                <!-- Payment Method -->
+                                <div class="review-form-name">
+                                    <label class="form-label">Payment Method*</label>
+                                    <select name="paymentMethod" class="form-control" required>
+                                        <option selected disabled>Select Payment Method</option>
+                                        <option value="online">Online Payment</option>
+                                        <option value="cod">Cash On Delivery</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="review-textarea">
+                                <label class="form-label">Delivery Address*</label>
+                                <textarea name="address" class="form-control" rows="3" placeholder="Enter full delivery address" required></textarea>
+                            </div>
+
+                            <!-- Remarks -->
+                            <div class="review-textarea">
+                                <label class="form-label">Remarks (Optional)</label>
+                                <textarea name="remarks" class="form-control" rows="2" placeholder="Any special instructions..."></textarea>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="login-btn">
+                                <input type="submit" class="shop-btn" value="Place Order">
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+                {%endif%}
+            </div>
+        </div>
+    </section>
+    <!--------------- cart-section-end---------------->
+
+
+    {%if cartitems%}
+
+
+    {%endif%}
+
+{%endblock%}

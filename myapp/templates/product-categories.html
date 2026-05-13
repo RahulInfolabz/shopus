@@ -1,0 +1,50 @@
+{%extends 'base.html'%}
+{%load static%}
+
+{%block content%}
+<!--------------- blog-tittle-section---------------->
+<section class="blog about-blog">
+        <div class="container">
+            <div class="blog-bradcrum">
+                <span><a href="index.html">Home</a></span>
+                <span class="devider">/</span>
+                <span><a href="#">Categories</a></span>
+            </div>
+            <div class="blog-heading about-heading">
+                <h1 class="heading">Categories</h1>
+            </div>
+        </div>
+    </section>
+    <!--------------- blog-tittle-section-end---------------->
+
+
+
+    <!--------------- category-section--------------->
+    <section class="product-category my-5">
+        <div class="container my-5 p-5">
+            <div class="section-title">
+                <h5>Our Categories</h5>
+            </div>
+            {%if categories == "" %}
+                <p style="font-size:20px;">No Categories Added Yet.</p>
+            {%else%}
+                <div class="category-section my-5">
+                    {% for category in categories %}
+                    <div class="product-wrapper" data-aos="fade-right" data-aos-duration="100">
+                        <div class="wrapper-img">
+                            <a href="/productsbycategory/{{category.name}}" class="wrapper-details">
+                                <img src="/media/{{category.icon}}" width="100px" alt="dress">
+                            </a>
+                        </div>
+                        <div class="wrapper-info">
+                            <a href="/productsbycategory/{{category.name}}" class="wrapper-details">{{category.name}}</a>
+                        </div>
+                    </div>
+                    {%endfor%}
+                </div>
+            {%endif%}
+        </div>
+    </section>
+    <!--------------- category-section-end--------------->
+
+{%endblock%}
